@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3D Car Animation - Car Vault Pro</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      color: white;
+    }
+    h1 {
+      color: #00d4ff;
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+      margin-bottom: 10px;
+    }
+    .container {
+      width: 100%;
+      max-width: 950px;
+    }
+    .panel {
+      margin: 15px 0;
+      padding: 18px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,212,255,0.3);
+    }
+    model-viewer {
+      width: 100%;
+      height: 520px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      box-shadow: 0 15px 40px rgba(0,212,255,0.3);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    label {
+      font-size: 14px;
+      color: #9be7ff;
+      margin-right: 8px;
+    }
+    select, button {
+      padding: 10px 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #00d4ff;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      cursor: pointer;
+    }
+    button {
+      font-weight: bold;
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 50%);
+      border: none;
+      box-shadow: 0 10px 30px rgba(0,212,255,0.2);
+    }
+    .hint {
+      margin-top: 10px;
+      color: #cfefff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚗 3D Car Animation - Car Vault Pro</h1>
+
+  <div class="container">
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label for="carSelect">Car Model</label>
+    <select id="carSelect" onchange="changeCar()">
+            <option value="toyota">Toyota Supra (ToyCar)</option>
+            <option value="bmw">BMW (Buggy)</option>
+            <option value="audi">Audi (Astronaut)</option>
+          </select>
+        </div>
+
+        <button type="button" onclick="startTurntable()">▶ Turntable Animation</button>
+        <button type="button" onclick="stopTurntable()">⏸ Pause</button>
+      </div>
+      <div class="hint">
+        Drag to rotate manually. Turntable animation will smoothly rotate the model.
+        (Works best when animation is started after page load.)
+        <br><br>
+        <b>Main project:</b> run the backend + Streamlit frontend with:
+        <br>
+        <code>start-backend.bat</code> then <code>run-streamlit.bat</code>
+      </div>
+    </div>
+
+    <model-viewer
+      id="carModel"
+      src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/ToyCar/glTF-Binary/ToyCar.glb"
+      alt="A 3D model"
+      camera-controls
+      shadow-intensity="1"
+      interaction-prompt="none"
+      reveal="auto"
+      disable-pan
+    ></model-viewer>
+  </div>
+
+  <script>
+    const modelViewer = document.getElementById('carModel');
+    let rafId = null;
+    let angle = 0;
+    let isRunning = false;
+
+    const models = {
+      toyota: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/ToyCar/glTF-Binary/ToyCar.glb',
+      buggy: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Buggy/glTF-Binary/Buggy.glb',
+      astronaut: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb'
+    };
+
+    function changeCar() {
+      stopTurntable();
+      const select = document.getElementById('carSelect');
+      const src = models[select.value];
+      modelViewer.src = src;
+      modelViewer.addEventListener('load', () => {
+        angle = 0;
+      }, { once: true });
+    }
+
+    function startTurntable() {
+      if (isRunning) return;
+      isRunning = true;
+
+      // Ensure we start from a known viewpoint
+      modelViewer.cameraTarget = '0m 0m 0m';
+
+      const step = () => {
+        if (!isRunning) return;
+        angle += 0.6; // degrees per frame
+
+        // model-viewer uses camera-orbit string: "azimuthdeg elevationdeg radius"
+        // Keep elevation stable for a turntable effect.
+        const elevation = 18;
+        const radius = 4.0;
+        modelViewer.cameraOrbit = `${angle}deg ${elevation}deg ${radius}m`;
+
+        rafId = requestAnimationFrame(step);
+      };
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function stopTurntable() {
+      isRunning = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  </script>
+</body>
+</html>
+

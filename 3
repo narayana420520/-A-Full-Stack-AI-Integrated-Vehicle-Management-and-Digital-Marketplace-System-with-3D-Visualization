@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Test - Car Vault</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a0a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        h1 {
+            color: #00d4ff;
+            text-align: center;
+        }
+        .test-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            margin: 50px auto;
+            border-radius: 20px;
+            animation: spin 3s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        model-viewer {
+            width: 100%;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        .info {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 Car Vault - 3D Viewer Test</h1>
+    
+    <div class="test-box">
+        3D Test
+    </div>
+    
+    <div class="info">
+        <p>If you see the spinning box above, your browser is working!</p>
+        <p>Loading 3D model below...</p>
+    </div>
+    
+    <model-viewer 
+        src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+        alt="3D Model"
+        auto-rotate
+        camera-controls
+        shadow-intensity="1"
+        style="width:100%; height:500px;">
+    </model-viewer>
+    
+    <div class="info">
+        <p><strong>Controls:</strong></p>
+        <p>🖱️ Drag to rotate | 📜 Scroll to zoom | Right-click to move</p>
+    </div>
+</body>
+</html>

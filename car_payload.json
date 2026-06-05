@@ -1,0 +1,17 @@
+﻿{
+    "ownerEmail":  "alice@example.com",
+    "year":  2024,
+    "model3dUrl":  "",
+    "transmission":  "Automatic",
+    "name":  "Test Car",
+    "price":  12345,
+    "brand":  "Test",
+    "distanceCovered":  100,
+    "ownerName":  "Alice",
+    "fuelType":  "Petrol",
+    "status":  "Available",
+    "mileage":  10,
+    "description":  "demo",
+    "listingType":  "Sell",
+    "imageUrl":  ""
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Car Viewer - Car Vault</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="https://unpkg.com/@google/model-viewer@1.12.0/dist/model-viewer.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #00d4ff;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        model-viewer {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            --poster-color: transparent;
+        }
+        .instructions {
+            color: #7ec8e3;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,212,255,0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            color: #00d4ff;
+        }
+        .instructions p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00d4ff;
+            font-size: 20px;
+            text-align: center;
+        }
+        .error-msg {
+            color: #ff6b6b;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,107,107,0.1);
+            border-radius: 10px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 Car Vault 3D Viewer</h1>
+    
+    <div class="container">
+        <model-viewer 
+            id="carModel"
+            src="streamlit-app/assets/models/car.glb"
+            alt="3D Car Model"
+            auto-rotate
+            camera-controls
+            shadow-intensity="1"
+            interaction-prompt="auto"
+            exposure="0.8"
+            ar>
+            <div class="loading" slot="progress-bar">Loading 3D Model...</div>
+        </model-viewer>
+    </div>
+    
+    <div class="instructions">
+        <h3>🖱️ How to Use</h3>
+        <p><strong>Rotate:</strong> Click and drag</p>
+        <p><strong>Zoom:</strong> Scroll wheel</p>
+        <p><strong>Move:</strong> Right-click and drag</p>
+    </div>
+
+    <script>
+        var modelViewer = document.getElementById('carModel');
+        
+        modelViewer.addEventListener('load', function() {
+            console.log('3D Model loaded successfully!');
+            document.querySelector('.loading').style.display = 'none';
+        });
+        
+        modelViewer.addEventListener('error', function(e) {
+            console.error('Error loading model:', e);
+            alert('Error loading 3D model. Please check if car.glb file exists in the same folder.');
+        });
+    </script>
+</body>
+</html></parameter>
+</create_file>

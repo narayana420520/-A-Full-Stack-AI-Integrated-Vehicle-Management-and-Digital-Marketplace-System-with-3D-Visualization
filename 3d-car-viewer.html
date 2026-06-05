@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Car Viewer - Car Vault</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            margin-bottom: 10px;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        model-viewer {
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            box-shadow: 0 15px 40px rgba(0,212,255,0.3);
+        }
+        .instructions {
+            color: #9be7ff;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .select-wrapper {
+            margin: 10px 0;
+        }
+        select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #00d4ff;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 3D Car Viewer - Car Vault Pro</h1>
+    
+    <div class="controls">
+        <div class="select-wrapper">
+            <select id="carSelect" onchange="changeCar()">
+                <option value="buggy">Sample Car (Buggy)</option>
+            </select>
+        </div>
+    
+    <model-viewer 
+        id="carModel"
+        src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Buggy/glTF-Binary/Buggy.glb"
+        auto-rotate
+        camera-controls
+        shadow-intensity="1"
+        interaction-prompt="auto"
+        ar>
+    </model-viewer>
+    
+    <p class="instructions">
+        🖱️ <strong>Drag</strong> to rotate | 
+        <strong>Scroll</strong> to zoom | 
+        <strong>Right-click + Drag</strong> to move
+    </p>
+
+    <script>
+        function changeCar() {
+            var select = document.getElementById('carSelect');
+            var modelViewer = document.getElementById('carModel');
+            var selectedValue = select.value;
+            
+            var models = {
+                'buggy': 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Buggy/glTF-Binary/Buggy.glb'
+            };
+            
+            if (models[selectedValue]) {
+                modelViewer.src = models[selectedValue];
+            }
+        }
+    </script>
+</body>
+</html></parameter>
+</create_file>

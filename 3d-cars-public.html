@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Car Viewer - Car Vault</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="https://unpkg.com/@google/model-viewer@1.12.0/dist/model-viewer.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.1);
+            animation: rise linear infinite;
+        }
+        
+        .bubble:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 15s;
+            animation-delay: 0s;
+        }
+        
+        .bubble:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 30%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+        
+        .bubble:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 50%;
+            animation-duration: 18s;
+            animation-delay: 4s;
+        }
+        
+        .bubble:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 70%;
+            animation-duration: 22s;
+            animation-delay: 1s;
+        }
+        
+        .bubble:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            left: 85%;
+            animation-duration: 17s;
+            animation-delay: 3s;
+        }
+        
+        .bubble:nth-child(6) {
+            width: 70px;
+            height: 70px;
+            left: 20%;
+            animation-duration: 19s;
+            animation-delay: 5s;
+        }
+        
+        .bubble:nth-child(7) {
+            width: 110px;
+            height: 110px;
+            left: 60%;
+            animation-duration: 21s;
+            animation-delay: 2s;
+        }
+        
+        .bubble:nth-child(8) {
+            width: 50px;
+            height: 50px;
+            left: 40%;
+            animation-duration: 16s;
+            animation-delay: 6s;
+        }
+        
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+                transform: translateX(0) scale(1);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateX(50px) scale(1.1);
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(-50px) scale(0.8);
+            }
+        }
+        
+        /* Gradient overlay animation */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(45deg, #0d1b2a, #1b263b, #415a77, #1b263b, #0d1b2a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 212, 255, 0.6);
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        h1 {
+            color: #00d4ff;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .selector {
+            margin-bottom: 20px;
+        }
+        select {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #00d4ff;
+            background: #1b263b;
+            color: white;
+            cursor: pointer;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        model-viewer {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+        .instructions {
+            color: #7ec8e3;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,212,255,0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        
+        /* Classical Animation Styles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.5); }
+            50% { box-shadow: 0 0 40px rgba(0,212,255,0.8); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            color: #00d4ff;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+        }
+        
+        .selector {
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+        
+        select {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #00d4ff;
+            background: #1b263b;
+            color: white;
+            cursor: pointer;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            color: #00d4ff;
+        }
+        .instructions p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-overlay"></div>
+    <div class="background-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    
+    <h1>🚗 Car Vault 3D Viewer</h1> REPLACE
+        <div class="bubble"></div>
+    
+    <div class="selector">
+        <select id="carSelect" onchange="changeCar()">
+            <option value="">-- Select a Car --</option>
+            <option value="buggy">Buggy (Off-road Vehicle)</option>
+            <option value="toyota">Toyota Car</option>
+            <option value="astronaut">Astronaut (Sample)</option>
+            <option value="robot">Robot (Sample)</option>
+        </select>
+    </div>
+    
+    <div class="container">
+        <model-viewer 
+            id="carModel"
+            src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+            alt="3D Model"
+            auto-rotate
+            camera-controls
+            shadow-intensity="1"
+            interaction-prompt="auto"
+            exposure="0.8">
+        </model-viewer>
+    </div>
+    
+    <div class="instructions">
+        <h3>🖱️ How to Use</h3>
+        <p><strong>Rotate:</strong> Click and drag</p>
+        <p><strong>Zoom:</strong> Scroll wheel</p>
+        <p><strong>Move:</strong> Right-click and drag</p>
+    </div>
+
+    <script>
+        // Public URLs for 3D models
+        const carModels = {
+            "buggy": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Buggy/glTF-Binary/Buggy.glb",
+            "toyota": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/ToyCar/glTF-Binary/ToyCar.glb",
+            "astronaut": "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
+            "robot": "https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+        };
+        
+        function changeCar() {
+            var select = document.getElementById('carSelect');
+            var modelViewer = document.getElementById('carModel');
+            var selectedValue = select.value;
+            
+            if (selectedValue && carModels[selectedValue]) {
+                modelViewer.src = carModels[selectedValue];
+            }
+        }
+    </script>
+</body>
+</html></parameter>
+</create_file>
